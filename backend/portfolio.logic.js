@@ -22,7 +22,7 @@ function calculatePortfolioFields({
 
 //module.exports = { calculatePortfolioFields };
 
-function calculateMetalSummary(entries, metal, spotPricePerGram) {
+function calculateMetalSummary(entries, metal, spotPricePerGram, timestamp) {
   // filter by metal
   const metalEntries = entries.filter(e => e.metal === metal);
 
@@ -49,7 +49,8 @@ function calculateMetalSummary(entries, metal, spotPricePerGram) {
     sum_fine_weight_g,
     spot_price_eur_per_g: spotPricePerGram,
     asset_value,
-    net_value
+    net_value,
+    spot_timestamp: timestamp
   };
 }
 

@@ -20,31 +20,68 @@ function PortfolioSummary() {
     if (!totals) return <p>Lade Portfolio-Zusammenfassung …</p>;
 
   return (
-    <div className="portfolio-summary">
+    <div >
       
       {/*Zusammenfassung*/} 
-      <section> <h2>Zusammenfassung</h2>
-        <ul>
-          <li>Gesamtwert: {totals.total_asset_value.toFixed(2)} €</li>
-          <li>Investiert: {totals.total_invested.toFixed(2)} €</li>
-          <li>Bilanz: {totals.total_net_value.toFixed(2)} €</li>
-        </ul>
+      <section className="dashboard-header"> 
+        
+        <div className="dashboard-kpi">
+          <h1>{totals.total_asset_value.toFixed(2)} €</h1>
+        </div>
+
+        <div className="dashboard-meta">
+          <span>Investiert: {totals.total_invested.toFixed(2)} € | </span>
+          <span className={totals.total_net_value >= 0 ? "profit" : "loss"}>Bilanz: {totals.total_net_value.toFixed(2)} €</span>
+        </div>
+
+        <div className="dashboard-timestamp">
+          <span>Aktualisiert: {summaries[0].spot_timestamp}</span>
+        </div>
+
       </section>
 
       {/*Metalle*/} 
-      {summaries.map(s => (
-        <section key={s.metal}>
-          <h2>{s.metal}</h2>
-          <ul>
-            <li>Feingewicht: {s.sum_fine_weight_g.toFixed(2)} g</li>
-            <li>Investiert: {s.sum_total_price.toFixed(2)} €</li>
-            <li>Spotpreis: {s.spot_price_eur_per_g.toFixed(2)} €/g</li>
-            <li>Wert: {s.asset_value.toFixed(2)} €</li>
-            <li>Bilanz: {s.net_value.toFixed(2)} €</li>
-          </ul>
-        </section>
-      ))}
-
+      <section className="dashboard-panels">
+        {summaries.map(s => (
+          <div className={`metal-panel metal-${s.metal.toLowerCase()}`} key={s.metal}>
+            
+            <div className="metal-panel-header">
+              <h3>{s.metal}</h3>
+            </div>
+            
+            <div className="metal-panel-body">
+              <table className="metal-table">
+                <tbody>
+                  <tr>
+                    <td>Feingewicht</td>
+                    <td>{s.sum_fine_weight_g.toFixed(2)} g</td>
+                  </tr>
+                  <tr>
+                    <td>Investiert</td>
+                    <td>{s.sum_total_price.toFixed(2)} €</td>
+                  </tr>
+                  <tr>
+                    <td>Spotpreis</td>
+                    <td>{s.spot_price_eur_per_g.toFixed(2)} €/g</td>
+                  </tr>
+                  {/* <tr>
+                    <td>Aktualisiert</td>
+                    <td>{s.spot_timestamp}</td>
+                  </tr> */}
+                  <tr>
+                    <td>Wert</td>
+                    <td>{s.asset_value.toFixed(2)} €</td>
+                  </tr>
+                  <tr>
+                    <td>Bilanz</td>
+                    <td className={s.net_value >= 0 ? "profit" : "loss"}>{s.net_value.toFixed(2)} €</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+      </section>
     </div>
   );
 }

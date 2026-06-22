@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createPortfolioEntry } from "../api/portfolio.api";
 
-function PortfolioCreateForm({ onCreated }) {
+function PortfolioCreateForm({ onCreated, onCancel }) {
     const [name, setName] = useState("");
     const [metal, setMetal] = useState("");
     const [purchaseDate, setPurchaseDate] = useState("");
@@ -110,6 +110,8 @@ function PortfolioCreateForm({ onCreated }) {
         <div style={{ marginTop: "1rem" }}>
             <button type="button" onClick={fillTestData}>Testdaten</button>
             <button type="submit" disabled={loading}>{loading ? "Speichern…" : "Speichern"}</button>
+
+            <button type="button" onClick={onCancel}>Abbrechen</button>
         </div>
         
         <br/><br/>

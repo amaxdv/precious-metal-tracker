@@ -1,0 +1,172 @@
+.dashboard-view {
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  
+}
+
+.dashboard-buttonRow {
+  display: flex;
+  justify-content: center;
+}
+
+/* Header-Bereich */
+.dashboard-header {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px; /* sehr kompakt */
+
+  font-size: clamp(16px, 4vw, 20px);
+}
+
+.dashboard-kpi h1 {
+  margin: 0;
+  font-size: clamp(22px, 6vw, 28px);
+  font-weight: 700;
+}
+
+.dashboard-timestamp {
+  font-size: 11px;
+  /* color: var(--text-secondary); */
+  opacity: 0.7;
+}
+
+.dashboard-meta {
+  display: flex;
+  gap: 8px;
+  font-size: clamp(12px, 3vw, 14px);
+  /* color: var(--text-secondary); */
+}
+
+/* Asset Panels */
+
+.dashboard-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Abstand zwischen Panels */
+
+  margin-top: 8px; /* Abstand zum Header */
+}
+
+.metal-panel {
+    
+    /* border-radius: var(--radius);
+    overflow: hidden;
+
+    box-shadow: 5px 5px 15px 5px rgba(0,0,0,0.29); */
+
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+
+    
+}
+
+
+
+.metal-panel-header {
+   /* background: linear-gradient(
+    to bottom,
+    #bdc3c7 0%,
+    #979797 40%,
+    #e8e8e8 100%
+  ); */
+
+  padding: var(--spacing-m);
+
+  /* Nur obere Rundung */
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+}
+
+.metal-panel-body {
+  padding: 8px;
+}
+
+.metal-gold .metal-panel-header {
+  background: linear-gradient(
+    to bottom,
+    #d4af37,
+    #b8962e,
+    #f5d76e
+  );
+}
+
+.metal-silber .metal-panel-header {
+  background: linear-gradient(
+    to bottom,
+    #bdc3c7,
+    #979797,
+    #e8e8e8
+  );
+}
+
+.metal-kupfer .metal-panel-header {
+  background: linear-gradient(
+    to bottom,
+    #b87333,
+    #8c5523,
+    #d99058
+  );
+}
+
+.metal-panel-header h3 {
+  color: white;
+  margin: 0;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Asset Panel Table */
+.metal-table {
+  width: 100%;
+  border-collapse: collapse;
+  
+  font-size: clamp(12px, 3vw, 14px);
+}
+
+.metal-table td {
+  padding: 3px 0;
+}
+
+/* Erste Spalte: linksbündig */
+.metal-table td:first-child {
+  text-align: left;
+  color: var(--text-secondary);
+}
+
+/* Zweite Spalte: zentriert */
+.metal-table td:last-child {
+  text-align: center;
+  /* font-weight: 500; */
+  
+}
+
+/* horizontale Trennlinien */
+.metal-table tr:not(:last-child) td {
+  border-bottom: 1px solid lab(26.84% 0.85 0.3 / 0.164);
+}
+/* Profit Loss*/
+
+.profit {
+  color: var(--color-profit);
+}
+
+.loss {
+  color: var(--color-loss);
+}
+
+
+.metal-panel + .metal-panel {
+  margin-top: var(--spacing-m);
+}
+
+/* Footer */
+/* .dashboard-footer {
+  margin-top: auto;
+} */
