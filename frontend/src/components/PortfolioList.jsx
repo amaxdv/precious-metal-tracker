@@ -37,9 +37,9 @@ export default function PortfolioList({ refreshKey, onEdit }) {
     }
 
     return (
-        <>
-        <table>
-            <thead>
+        <> 
+        <table className="portfolio-table">
+            {/* <thead>
             <tr>
                 <th>ID</th>
                 <th>Eintragsdatum</th>
@@ -89,6 +89,32 @@ export default function PortfolioList({ refreshKey, onEdit }) {
                     <button onClick={() => onEdit(entry)}>Bearbeiten</button>
                     <button onClick={() => handleDelete(entry.id)}>Löschen</button>
                 </td>
+                </tr> */}
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Metall</th>
+                    <th>Stk.</th>
+                    <th>Feingew.</th>
+
+                </tr>
+            </thead>
+
+            <tbody>
+            {data.map(entry => (
+                <tr key={entry.id}>
+                
+                <td>{entry.name}</td>
+                <td>{entry.metal}</td>
+                <td>{entry.quantity}</td>
+                <td>{entry.fine_weight_g.toFixed(2)} g</td>
+                
+                
+                <td>
+                    <button onClick={() => onEdit(entry)}>✎</button>
+                    <button onClick={() => handleDelete(entry.id)}>🗑</button>
+                </td>
                 </tr>
             ))}
             </tbody>
@@ -96,3 +122,5 @@ export default function PortfolioList({ refreshKey, onEdit }) {
         </>
     );
 }
+
+

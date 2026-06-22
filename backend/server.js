@@ -365,7 +365,7 @@ async function scrapeSpotPrice(metalKey) {
     price_eur_per_g: pricePerGram,
     unit,
     source: 'gold.de',
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toLocaleString('de-DE')
   };
 }
 
@@ -404,7 +404,7 @@ app.get('/api/portfolio/summary/metals', async (req, res) => {
 
       const spotData = await spotResponse.json();
 
-      const calcResult = calculateMetalSummary(entries, metalConfig.label, spotData.price_eur_per_g);
+      const calcResult = calculateMetalSummary(entries, metalConfig.label, spotData.price_eur_per_g, spotData.timestamp);
 
       summaries.push(calcResult);
     }

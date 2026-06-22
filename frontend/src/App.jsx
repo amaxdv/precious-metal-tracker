@@ -1,98 +1,40 @@
-/* //Default React Landingpage
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}*/
-
-
+//Misc
 import { useState } from "react";
-import PortfolioList from "./components/PortfolioList";
-import PortfolioCreateForm from "./components/PortfolioCreateForm";
-import PortfolioEditForm from "./components/PortfolioEditForm";
-import SpotPricePanel from "./components/SpotPricePanel";
-import PortfolioSummary from './components/PortfolioSummary';
-import './App.css'
+//import './App.css'
 
+//Dashboard
+import DashboardView from "./views/DashboardView";
+import PortfolioView from "./views/PortfolioView";
 
+const VIEWS = {
+  DASHBOARD: "dashboard",
+  PORTFOLIO: "portfolio",
+};
 
 function App() {
-  
-  /*return (
-    <div>
-      <h1>Mein Portfolio</h1>
-      <PortfolioList />
-    </div>
-  );*/
 
-  const [refreshKey, setRefreshKey] = useState(0);
-  const [editingEntry, setEditingEntry] = useState(null);
+  const [activeView, setActiveView] = useState(VIEWS.DASHBOARD);
 
-  function handleCreated() {
-    setRefreshKey(k => k + 1);
+  function switchStateView() {
+    setActiveView(prev =>
+      prev === VIEWS.DASHBOARD 
+      ? VIEWS.PORTFOLIO 
+      : VIEWS.DASHBOARD
+    );
   }
 
-  function handleEdit(entry) {
-    setEditingEntry(entry);
-  }
-
-  function handleUpdated(updated) {
-    setEditingEntry(null);
-    setRefreshKey(k => k + 1); // list reload
-  }
-
-  function handleCancelEdit() {
-    setEditingEntry(null);
-  }
-
-  
   return (
-    <div>
-      <h1>Spotprice</h1>
+    <div className="device-frame">
+      <div className="app-container">
+        {activeView === VIEWS.DASHBOARD && (
+          <DashboardView onSwitchView={switchStateView} />
+        )}
 
-      <SpotPricePanel />
-
-      <h1>Dashboard</h1>
-
-      <PortfolioSummary />
-
-      <h1>Mein Portfolio</h1>
-
-      <PortfolioCreateForm onCreated={handleCreated} />
-
-      {editingEntry && (
-        <PortfolioEditForm entry={editingEntry} onUpdated={handleUpdated} onCancel={handleCancelEdit} />
-      )}
-
-      <PortfolioList refreshKey={refreshKey} onEdit={handleEdit} />
+        {activeView === VIEWS.PORTFOLIO && (
+          <PortfolioView onSwitchView={switchStateView} />
+        )}
+      </div>
     </div>
   );
 }

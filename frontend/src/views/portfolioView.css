@@ -1,0 +1,62 @@
+.portfolio-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.portfolio-topRow {
+    /* background-color: blueviolet; */
+
+    /* display: flex;
+    justify-content: space-between; */
+
+    padding-bottom: 10%;
+    
+}
+
+.portfolio-bottomRow {
+  display: flex;
+  justify-content: flex-end;
+  position: sticky;
+  bottom: 0;
+  padding-top: var(--spacing-m);
+}
+
+.portfolio-bottomRow > button {
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  font-size: 24px;
+}
+
+.portfolio-table {
+  /* width: 100%;
+  border-collapse: collapse; */
+  font-size: clamp(12px, 3vw, 14px);
+}
+
+.portfolio-table th,
+.portfolio-table td {
+  padding: 8px;
+  text-align: left;
+}
+
+.portfolio-table tr:nth-child(even) {
+  background-color: #2a2a2a;
+}
+
+form {
+  /* border-radius: var(--radius);
+  background-color: #2a2a2a;
+  padding: var(--spacing-m); */
+  padding: 12px;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: none;
+}
+
